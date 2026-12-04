@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bklm5fm4penbq"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
+
+[sub_resource type="RectangleShape2D" id="ApproachShape"]
+size = Vector2(460, 40)
+
+[sub_resource type="RectangleShape2D" id="DestinationShape"]
+size = Vector2(260, 30)
+
+[sub_resource type="RectangleShape2D" id="GoalShape"]
+size = Vector2(28, 28)
+
+[node name="EchoPrototype" type="Node2D" node_paths=PackedStringArray("echo_support")]
+script = ExtResource("1")
+echo_support = NodePath("Approach/CollisionShape2D")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.16, 1)
+
+[node name="Approach" type="StaticBody2D" parent="."]
+position = Vector2(270, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Approach"]
+shape = SubResource("ApproachShape")
+
+[node name="Look" type="ColorRect" parent="Approach"]
+offset_left = -230.0
+offset_top = -20.0
+offset_right = 230.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.23, 0.36, 0.57, 1)
+
+[node name="PlacementStrip" type="ColorRect" parent="Approach"]
+offset_left = 58.0
+offset_top = -20.0
+offset_right = 206.0
+offset_bottom = -14.0
+mouse_filter = 2
+color = Color(0.55, 0.72, 0.37, 1)
+
+[node name="Destination" type="StaticBody2D" parent="."]
+position = Vector2(780, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destination"]
+shape = SubResource("DestinationShape")
+
+[node name="Look" type="ColorRect" parent="Destination"]
+offset_left = -130.0
+offset_top = -15.0
+offset_right = 130.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.23, 0.36, 0.57, 1)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(820, 354)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("GoalShape")
+
+[node name="Look" type="ColorRect" parent="Goal"]
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 0.8, 0.2, 1)
+
+[node name="Echoes" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(100, 540)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 18.0
+text = "A/D or arrows: move   Space: jump   R: reset\nCross the marked strip before falling. Land on your echo, then steer toward the exit."
+
+[node name="WinLabel" type="Label" parent="UI"]
+visible = false
+offset_left = 176.0
+offset_top = 190.0
+offset_right = 976.0
+theme_override_font_sizes/font_size = 40
+text = "Exit reached!\nR to restart"
+horizontal_alignment = 1

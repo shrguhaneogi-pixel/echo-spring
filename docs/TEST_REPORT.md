@@ -50,3 +50,26 @@ Served with `python -m http.server 8765 --bind 127.0.0.1 --directory build`. Ope
 | Restart | R returned the player to spawn and removed the victory label. |
 
 To repeat, start the server above and open the local URL. Click the canvas if needed. Walk off the first ledge to check respawn. Walk near its right edge, jump right to platform two, then jump right to platform three and touch the parcel. Press R and confirm the label clears. The hosted itch.io embed was UNVERIFIED because this mission did not publish.
+
+## M02-A interim review
+
+Reviewed the working tree at documentation checkpoint 5e23532 using Godot 4.7.2. The original suite ran unchanged with `--headless --path . --log-file .godot/m02-a-suite.log -s tests/platformer_test.gd`. **PASS** 14/14, exit 0, normal jump rise 118 px.
+
+- **PASS** on static geometry review. The scene has a StaticBody2D root, a centered 40 × 12 rectangle and matching ColorRect with Mouse Filter set to Ignore.
+- **FAIL** on spring script load. Starting `res://scenes/spring.tscn` headlessly with `--quit-after 10` printed `Unexpected identifier "float" in class body` at scripts/spring.gd line 3 and failed to load the script, despite Godot returning exit 0.
+- **FAIL** on spring root setup. The spring group is on the ColorRect rather than the body returned by collisions. The body's mask is still the default 1, with 0 specified by the prototype plan.
+- **UNVERIFIED** for prototype instancing, queue order, reset, descending and invalid contacts, buffered jump priority, repeat landings and spring rise. No prototype copy or player hook is present in the reviewed files. No graphical or Web verification was performed for M02-A.
+- Project settings review found the explicit 1152 × 648 viewport removed and input actions reformatted without a visible binding change. Restore the explicit dimensions before the browser gate.
+
+### M02-A corrective pass
+
+**PASS** on the owner-corrected script with `--headless --path . --check-only -s scripts/spring.gd` and spring scene startup with `--headless --path . --quit-after 10 res://scenes/spring.tscn`. Both exited 0 without engine errors. The group is now on the StaticBody2D root and layer 1 is correct. Mask 0 remains pending because the root still inherits mask 1. Restored 1152 × 648 with canvas_items stretch and Compatibility. The unchanged suite again passed 14/14, exit 0, normal jump rise 118 px. Prototype startup and spring gameplay remain **UNVERIFIED** pending the prototype instance and player hook.
+
+## Mission 02 final verification
+
+Godot 4.7.2 stable, Compatibility. Verified the owner's spring scene settings, including the now-saved mask 0, and the fixed instance at (230, 573) during M02-A. The final prototype removes that instance, starts the player at (100, 540), and separates the starting and destination tops by 195 px.
+
+- Original `--headless --path . -s tests/platformer_test.gd`: **14/14**, normal jump rise **118 px**. The original assertions were unchanged.
+- New `--headless --path . -s tests/echo_test.gd`: **23/23**, spring rise **296.1 px** measured from contact to apex. It covers side and underside rejection, descending and repeated launches, buffering, disabled controls, reset, invalid and duplicate placement, persistence, three-echo FIFO, and victory after an ordinary jump fails.
+- Clean `--headless --path . --export-release Web build/web/index.html` completed with exit 0. Python's loopback HTTP server on port 8765 served the release. The WASM request returned HTTP 200 and application/wasm.
+- In the local in-app browser, observed the empty starting room, attempted the ordinary jump, saw the player respawn and a spring appear at the strip, jumped onto that echo, steered to the exit, and saw “Exit reached!”. Pressing R cleared the echo and victory label and returned the player to spawn. The hosted itch.io embed was **UNVERIFIED**.
