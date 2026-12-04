@@ -1,4 +1,39 @@
-# Godot Platformer Starter — заготовка 2D-платформера
+# EchoSpring
+
+EchoSpring is a three-room desktop keyboard puzzle-platformer built with **Godot 4.7.2 stable**, GDScript, and the Compatibility renderer. The project is based on Creata Academy's [Godot Platformer Starter](https://github.com/creata-games/godot-platformer-starter).
+
+## Run locally
+
+Open `project.godot` in Godot 4.7.2 and press F5. Install the matching standard export templates through **Editor → Manage Export Templates** for Web builds.
+
+| Action | Controls |
+| --- | --- |
+| Move | A/D or Left/Right |
+| Jump | Space, W, or Up |
+| Reset room | R |
+| Continue after a room | Enter |
+| Pause or resume | Esc |
+| Navigate and activate menus | Tab, arrow keys, Enter, or mouse |
+
+## Test and export
+
+Use the Godot console executable in place of `godot` if it is outside your PATH. Run these commands from the project root. Create the empty `build/.gdignore` before exporting.
+
+```text
+godot --headless --path . --import
+godot --headless --path . -s tests/platformer_test.gd
+godot --headless --path . -s tests/echo_test.gd
+godot --headless --path . -s tests/campaign_test.gd
+godot --headless --path . -s tests/experience_test.gd
+godot --headless --path . --export-release Web build/web/index.html
+python -m http.server 8765 --bind 127.0.0.1 --directory build/web
+```
+
+Open `http://127.0.0.1:8765/` in a desktop browser with WebGL 2 and WebAssembly. Create the output directory first and keep the Web preset single-threaded. For itch.io, package the files with `index.html` at the ZIP root and include the project and engine license notices.
+
+The upstream MIT notice is in [LICENSE](LICENSE). See [asset credits and licenses](docs/ASSET_CREDITS.md) and [AI development disclosure](docs/AI_USAGE.md). The original starter documentation follows.
+
+## Godot Platformer Starter — заготовка 2D-платформера
 
 Учебная заготовка Школы GameDev (Creata Academy, SCH-3) для модулей G0 («курьер по крышам»), G2 (первый прототип) и капстоуна. Godot сам платформер не даёт, а официальный первый 2D-урок — не платформер, поэтому заготовка своя.
 

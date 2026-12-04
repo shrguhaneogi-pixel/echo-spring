@@ -239,8 +239,9 @@ func _build_panel() -> void:
 			_button("Settings", _open_settings)
 			_button("Return to Title", return_to_title)
 		Screen.COMPLETE:
-			_label("Campaign complete", 34, AMBER)
-			_label("3 of 3 chambers completed\n%d total deaths\nR replays the final room" %
+			_label("Campaign complete", 42, AMBER)
+			_label("All 3 chambers cleared", 24, LIME)
+			_label("%d total deaths\nR replays the final room" %
 				campaign.total_deaths, 21, INK)
 			_button("Play Again", start_game, true)
 			_button("Return to Title", return_to_title)
@@ -303,10 +304,13 @@ func _slider(caption: String, level: float, field: StringName) -> void:
 
 func _toggle(caption: String, enabled: bool, action: Callable) -> void:
 	var control := CheckButton.new()
-	control.text = caption
+	control.text = caption + ("  ·  On" if enabled else "  ·  Off")
 	control.button_pressed = enabled
 	control.custom_minimum_size.y = 36.0
-	control.toggled.connect(action)
+	control.toggled.connect(func(active: bool) -> void:
+		control.text = caption + ("  ·  On" if active else "  ·  Off")
+		action.call(active)
+	)
 	_column.add_child(control)
 
 
