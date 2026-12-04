@@ -103,3 +103,24 @@ The mandatory rises exceed the measured ordinary jump. In Echo Chamber the two 1
 - Verified the local Web flow with keyboard and mouse: title, help, sliders and toggles, Start, Escape pause and resume, echo creation and spring use, both Enter transitions, completion after four deaths, Play Again with zero state and Return to Title. At 800 × 450, gameplay, pause Settings and the completion interface fit. Browser warning/error log was empty through completion.
 - Verified OGG decoding and measured duration, peak and RMS during selection. Project Utopia decodes to 18.32 seconds. Start enabled the playback player in Godot tests, and mute/zero set the corresponding buses to silence. The audio-input channel was unavailable, so browser audibility and subjective mix balance are **UNVERIFIED**. The shortest owner check is Start, fall and bounce once, then toggle Mute all from pause Settings.
 - The fresh single-threaded release is in ignored build/m05-release. It contains nine files, with a 441,016-byte PCK and 39,514,754-byte WASM. WASM returned HTTP 200, and the pack log contained no generated build resources. Replayed the final export through completion and confirmed R replays only the final room. Native Godot menu captures are in ignored build/m05-evidence. The hosted itch.io embed remains **UNVERIFIED**.
+
+## Mission 06 release candidate
+
+Release candidate built 2026-12-05 from clean source archive at `0b61136347af53d48cdebdf3a01f0718af01f3dc` with Godot 4.7.2 stable. The one pre-existing working-copy diff in `scenes/main.tscn` was not included. `build/release/package-qa.py` imported clean source (first restricted-profile import crashed after import completion; retry passed), ran all suites, exported Web release, checked pack exclusions, assembled notices, created the root-entry ZIP, checked CRC and extracted every file byte-for-byte.
+
+| Check | Result |
+| --- | --- |
+| Starter assertions | PASS 14/14; measured normal jump 118 px |
+| Echo assertions | PASS 23/23; normal/spring rise 118/296.1 px |
+| Campaign assertions | PASS 24/24, including intended solutions and completion |
+| Experience assertions | PASS 16/16 |
+| Rapid input diagnostic | PASS 6/6 (temporary diagnostic only) |
+| Export resource exclusions | PASS; pack log has no `res://tests/` or `res://build/` resources |
+| Package integrity | PASS; ZIP CRC, root entry point, required runtime files and notices; extracted files byte-match export |
+| Extracted-package browser campaign | UNVERIFIED; the local server was unreachable from the browser session; do not count the Firefox engine loading screen as gameplay |
+| Audible playback/mix | UNVERIFIED; playback state and mute behavior are automated checks, not listening evidence |
+| Hosted itch.io, broad performance, cold-start timing | UNVERIFIED |
+
+The package contains 20 files totaling 40,380,138 uncompressed bytes. `EchoSpring-v1.0.0-web.zip` is 10,564,110 bytes; PCK 420,624 bytes; WASM 39,514,754 bytes. SHA-256: `d1b17b4e32b4a39a16d6d03197e85f90727bcfa7571727f304421cf1303a308d`. SHA file is `build/release/SHA256SUMS.txt`. Godot MIT and copyright notices, project MIT license and third-party attribution/license notices are included in the ZIP. The exact generated report and package are ignored under `build/release/`.
+
+The local server process could not be reached at `127.0.0.1:8765` from either the browser session or a separate request process, so packaged gameplay, console output, cold-load time and frame rate remain unverified. Mission 05 browser gameplay was previously observed on its separate build, but does not substitute for testing this exact ZIP.
