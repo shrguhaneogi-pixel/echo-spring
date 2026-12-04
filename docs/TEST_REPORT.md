@@ -73,3 +73,17 @@ Godot 4.7.2 stable, Compatibility. Verified the owner's spring scene settings, i
 - New `--headless --path . -s tests/echo_test.gd`: **23/23**, spring rise **296.1 px** measured from contact to apex. It covers side and underside rejection, descending and repeated launches, buffering, disabled controls, reset, invalid and duplicate placement, persistence, three-echo FIFO, and victory after an ordinary jump fails.
 - Clean `--headless --path . --export-release Web build/web/index.html` completed with exit 0. Python's loopback HTTP server on port 8765 served the release. The WASM request returned HTTP 200 and application/wasm.
 - In the local in-app browser, observed the empty starting room, attempted the ordinary jump, saw the player respawn and a spring appear at the strip, jumped onto that echo, steered to the exit, and saw “Exit reached!”. Pressing R cleared the echo and victory label and returned the player to spawn. The hosted itch.io embed was **UNVERIFIED**.
+
+## Mission 03 campaign verification
+
+Godot 4.7.2 stable. Ran `--headless --path . -s tests/platformer_test.gd`, `tests/echo_test.gd` and `tests/campaign_test.gd` as separate runs. Results **14/14**, **23/23** and **24/24** with no engine errors. Jump measurements remained **118 px** and **296.1 px**. Campaign tests covered all three input-driven routes, room disposal, counters, repeated Enter, reset, and same-X echoes on different supports with duplicate and unsupported placements rejected.
+
+Rebuilt the single-threaded Web preset into an empty build/web directory with build/.gdignore present. Godot's pack log had no build/ resources. The Python loopback server served the nine output files on port 8765 and WASM returned HTTP 200 with application/wasm.
+
+| Room | Observed local browser solution |
+| --- | --- |
+| First Fall | Tried the 195 px rise with a normal jump and fell. The echo remained at the marked edge after respawn. Landed on it and reached the exit. Enter loaded room 02 with zero room echoes and deaths. |
+| The Right Place | Normal jump reached the middle island, but an ordinary attempt at the 210 px exit rise failed. Placed the useful echo on the island and used it to reach the goal. The final Web run also demonstrated recovering to the island via a lower echo. R in a separate attempt cleared the room while keeping the campaign total. Enter loaded room 03 with zero room echoes and deaths. |
+| Echo Chamber | Failed off the lower strip, used its echo to reach the middle ledge, then failed off that ledge to create the second echo. On the next attempt, used both echoes in sequence to reach the final goal. Saw “Campaign complete” with 13 cumulative deaths in that browser session. R cleared the two echoes and local death count, leaving the total at 13. |
+
+The mandatory rises exceed the measured ordinary jump. In Echo Chamber the two 190 px climbs total 380 px, also exceeding one spring bounce. The optional fourth room and hosted itch.io embed are outside this verification.

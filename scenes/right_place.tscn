@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
+
+[sub_resource type="RectangleShape2D" id="StartShape"]
+size = Vector2(250, 30)
+
+[sub_resource type="RectangleShape2D" id="IslandShape"]
+size = Vector2(240, 30)
+
+[sub_resource type="RectangleShape2D" id="DestinationShape"]
+size = Vector2(280, 30)
+
+[sub_resource type="RectangleShape2D" id="GoalShape"]
+size = Vector2(28, 28)
+
+[node name="RightPlace" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.16, 1)
+
+[node name="Start" type="StaticBody2D" parent="." groups=["echo_ground"]]
+position = Vector2(165, 595)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Start"]
+shape = SubResource("StartShape")
+
+[node name="Look" type="ColorRect" parent="Start"]
+offset_left = -125.0
+offset_top = -15.0
+offset_right = 125.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.23, 0.36, 0.57, 1)
+
+[node name="PlacementStrip" type="ColorRect" parent="Start"]
+offset_left = -37.0
+offset_top = -15.0
+offset_right = 95.0
+offset_bottom = -9.0
+mouse_filter = 2
+color = Color(0.55, 0.72, 0.37, 1)
+
+[node name="Island" type="StaticBody2D" parent="." groups=["echo_ground"]]
+position = Vector2(495, 525)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Island"]
+shape = SubResource("IslandShape")
+
+[node name="Look" type="ColorRect" parent="Island"]
+offset_left = -120.0
+offset_top = -15.0
+offset_right = 120.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.23, 0.36, 0.57, 1)
+
+[node name="PlacementStrip" type="ColorRect" parent="Island"]
+offset_left = -13.0
+offset_top = -15.0
+offset_right = 95.0
+offset_bottom = -9.0
+mouse_filter = 2
+color = Color(0.55, 0.72, 0.37, 1)
+
+[node name="Destination" type="StaticBody2D" parent="."]
+position = Vector2(900, 315)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destination"]
+shape = SubResource("DestinationShape")
+
+[node name="Look" type="ColorRect" parent="Destination"]
+offset_left = -140.0
+offset_top = -15.0
+offset_right = 140.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.23, 0.36, 0.57, 1)
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(920, 269)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("GoalShape")
+
+[node name="Look" type="ColorRect" parent="Goal"]
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 0.8, 0.2, 1)
+
+[node name="Echoes" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(100, 540)
+
+[node name="UI" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="WinLabel" type="Label" parent="UI"]
+visible = false

@@ -12,3 +12,5 @@
 Autonomous implementation is authorized under the owner-reported organizer clarification recorded in [AGENTS.md](../AGENTS.md) and [AI usage](AI_USAGE.md). Production levels, final assets and hosted verification are outside this checkpoint. Next mission can define progression around the proven echo loop.
 
 The working copy of the upstream regression scene had pre-existing Godot editor serialization changes. They were left outside the Mission 02 checkpoint.
+
+**Mission 03 gate: READY.** The campaign opens at First Fall, continues to The Right Place and Echo Chamber, and ends with a completion screen. All three rooms were completed in the same local Web session. The starter, echo and campaign suites passed 14/14, 23/23 and 24/24. See [routes and evidence](TEST_REPORT.md#mission-03-campaign-verification). The pre-existing upstream scene serialization remains outside the checkpoint. Mission 04 can start licensed visual asset integration and verify readability. The hosted embed remains unverified.

@@ -6,4 +6,4 @@ Use Godot 4.7.2 stable, GDScript and Compatibility. Keep Web single-threaded and
 
 The owner reports that Harvest organizers and judges confirmed that AI may implement the entire project provided it does not generate artwork, visual assets or music. This clarification has not been independently verified. The owner authorizes autonomous gameplay, scene construction, functional UI and collision geometry, tests, verification and local checkpoint commits. Follow the other [official Harvest rules](https://itch.io/jam/harvest). Use appropriately licensed human-created assets for final presentation. Do not generate artistic assets or player-facing submission descriptions. Track AI contributions in [AI usage](docs/AI_USAGE.md) and asset origins in [asset credits](docs/ASSET_CREDITS.md).
 
-Stop at the current mission gate. Mission 02 authorizes the spring, persistent echoes, one original prototype room and local Web verification.
+Stop at the current mission gate. Mission 03 authorizes three campaign rooms, progression, functional gameplay UI and local Web verification. Later visual work and publishing require their own scope.
