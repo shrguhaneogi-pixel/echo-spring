@@ -25,11 +25,13 @@ func _frames(count: int) -> void:
 func _key(code: Key, repeat := false) -> void:
 	var event := InputEventKey.new()
 	event.keycode = code
+	event.physical_keycode = code
 	event.pressed = true
 	event.echo = repeat
 	Input.parse_input_event(event)
 	event = InputEventKey.new()
 	event.keycode = code
+	event.physical_keycode = code
 	Input.parse_input_event(event)
 
 
@@ -101,12 +103,12 @@ func _test_stacked_supports() -> void:
 
 
 func _run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://scenes/campaign.tscn")
 	await process_frame
 	await process_frame
 	var game := current_scene as Campaign
 	_check(game != null and game.level_index == 0 and game.total_deaths == 0,
-		"default main scene starts First Fall with zero deaths")
+		"campaign scene starts First Fall with zero deaths")
 	await _frames(22)
 	var room := game.room
 	_key(KEY_ENTER)
@@ -173,9 +175,10 @@ func _run() -> void:
 		"two echoes lead to campaign completion")
 	_key(KEY_ENTER)
 	_check(game.room == room and game.completed, "final continue cannot duplicate or wrap completion")
-	Input.action_press("restart")
-	await _frames(3)
-	Input.action_release("restart")
+	_key(KEY_R)
+	Input.flush_buffered_events()
+	await process_frame
+	await process_frame
 	_check(game.level_index == 2 and game.room == room and room.deaths == 0
 		and room.echo_container.get_child_count() == 0 and not game.completed
 		and game.total_deaths == 5, "R replays the final room and preserves the campaign death total")

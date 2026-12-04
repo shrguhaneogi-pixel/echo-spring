@@ -3,6 +3,7 @@ extends Node2D
 
 signal died
 signal status_changed
+signal cue_requested(cue: StringName)
 
 const SPRING = preload("res://scenes/spring.tscn")
 const MAX_ECHOES := 3
@@ -47,6 +48,7 @@ func _physics_process(_delta: float) -> void:
 		_respawn()
 		deaths += 1
 		died.emit()
+		cue_requested.emit(&"death")
 		status_changed.emit()
 	elif echo_container != null and not won:
 		_record_echo_candidate()
@@ -84,9 +86,11 @@ func _place_echo(candidate: Vector2, support: CollisionShape2D) -> void:
 		return
 	if _echoes.size() == MAX_ECHOES:
 		_remove_echo(_echoes.pop_front())
+		cue_requested.emit(&"evict")
 	echo_container.add_child(echo)
 	echo.global_position = position_on_support
 	_echoes.append(echo)
+	cue_requested.emit(&"echo")
 
 
 func _can_place_echo(center: Vector2, shape: RectangleShape2D, support: CollisionShape2D) -> bool:

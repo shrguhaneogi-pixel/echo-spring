@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal cue_requested(cue: StringName)
+
 @export var speed: float = 300.0
 
 @export var jump_velocity: float = -600.0
@@ -44,6 +46,9 @@ func _physics_process(delta: float) -> void:
 		velocity.y = _pending_spring_velocity
 		_coyote_left = 0.0
 		_buffer_left = 0.0
+		cue_requested.emit(&"spring")
+	elif wants_jump and can_jump:
+		cue_requested.emit(&"jump")
 	_pending_spring_velocity = 0.0
 
 	var direction := Input.get_axis("move_left", "move_right") if controls_enabled else 0.0

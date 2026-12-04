@@ -1,5 +1,8 @@
 extends Node2D
 
+signal cue_requested(cue: StringName)
+signal campaign_finished(deaths: int)
+
 const Level = preload("res://scripts/game.gd")
 const Facility = preload("res://scripts/facility_visuals.gd")
 const LEVELS: Array[PackedScene] = [
@@ -44,6 +47,8 @@ func _load_room() -> void:
 	Facility.dress(room, level_index)
 	room.died.connect(_count_death)
 	room.status_changed.connect(_refresh_hud)
+	room.cue_requested.connect(cue_requested.emit)
+	room.player.cue_requested.connect(cue_requested.emit)
 	_refresh_hud()
 
 
@@ -83,3 +88,7 @@ func _refresh_hud() -> void:
 	if show_result and not Facility.reduced_motion():
 		overlay.modulate.a = 0.6
 		overlay.create_tween().tween_property(overlay, "modulate:a", 1.0, 0.16)
+	if show_result:
+		cue_requested.emit(&"campaign_complete" if completed else &"level_complete")
+		if completed:
+			campaign_finished.emit(total_deaths)

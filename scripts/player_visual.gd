@@ -6,12 +6,7 @@ const STRIDE = preload("res://assets/kenney/pixel-platformer/tile_0003.png")
 
 var _stride_time := 0.0
 var _respawn_tween: Tween
-var _reduce_motion := false
 @onready var _body := get_parent() as CharacterBody2D
-
-
-func _ready() -> void:
-	_reduce_motion = Facility.reduced_motion()
 
 
 func _process(delta: float) -> void:
@@ -27,7 +22,7 @@ func _process(delta: float) -> void:
 
 
 func play_respawn() -> void:
-	if _reduce_motion:
+	if Facility.reduced_motion():
 		return
 	if _respawn_tween != null:
 		_respawn_tween.kill()

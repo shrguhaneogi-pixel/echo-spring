@@ -14,6 +14,9 @@ const STEEL_TINT := Color("#657789")
 
 
 static func reduced_motion() -> bool:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree != null and tree.root.has_meta(&"echo_reduce_motion"):
+		return tree.root.get_meta(&"echo_reduce_motion")
 	return OS.has_feature("web") and JavaScriptBridge.eval(
 		"window.matchMedia('(prefers-reduced-motion: reduce)').matches"
 	) == true
