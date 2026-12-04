@@ -87,3 +87,11 @@ Rebuilt the single-threaded Web preset into an empty build/web directory with bu
 | Echo Chamber | Failed off the lower strip, used its echo to reach the middle ledge, then failed off that ledge to create the second echo. On the next attempt, used both echoes in sequence to reach the final goal. Saw “Campaign complete” with 13 cumulative deaths in that browser session. R cleared the two echoes and local death count, leaving the total at 13. |
 
 The mandatory rises exceed the measured ordinary jump. In Echo Chamber the two 190 px climbs total 380 px, also exceeding one spring bounce. The optional fourth room and hosted itch.io embed are outside this verification.
+
+## Mission 04 visual verification
+
+- Godot 4.7.2 stable imported all 11 selected PNG files. The import and release logs reported no missing textures, warnings or errors. The three level scenes, physics settings and test sources were unchanged. Scene diffs confirm player and spring collision rectangles remain 32 × 48 and 40 × 12.
+- Original, echo and campaign suites passed 14/14, 23/23 and 24/24. Normal and spring jump rises remained 118 px and 296.1 px.
+- Exported a clean single-threaded Web release with build/.gdignore in place. No generated build resources appeared in the pack. The server returned HTTP 200 and application/wasm. The PCK was 64,068 bytes and the WASM 39,514,754 bytes.
+- Completed all three rooms in the local browser with four total deaths. Observed both Enter transitions, filled echo meters, the two-echo final climb and the campaign completion card. At 800 × 450, the controls and result text fit, and R visibly cleared local echoes and deaths while preserving the total. Browser warning/error log was empty through completion, with no observed interruption during transitions or bounce feedback. Frame-rate and broader device performance were not benchmarked.
+- Captured five 1152 × 648 native Godot frames in ignored build/m04-evidence: 01-first-fall.jpg, 02-active-echo-bounce.jpg, 03-the-right-place.jpg, 04-echo-chamber.jpg and 05-campaign-complete.jpg. An initial capture run missed the synthetic reset action. The capture rerun delivered a physical R key event and passed all 24 campaign checks, including reset. The hosted itch.io embed remains **UNVERIFIED**.

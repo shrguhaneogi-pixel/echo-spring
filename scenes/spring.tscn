@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dn8sxwfd1ltag"]
 
 [ext_resource type="Script" uid="uid://clmjgyqwhuwd5" path="res://scripts/spring.gd" id="1_61klm"]
+[ext_resource type="Texture2D" path="res://assets/kenney/industrial/tile_0078.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aui74"]
 size = Vector2(40, 12)
@@ -13,9 +14,18 @@ script = ExtResource("1_61klm")
 shape = SubResource("RectangleShape2D_aui74")
 
 [node name="Look" type="ColorRect" parent="." unique_id=1824827033]
+texture_filter = 1
 offset_left = -20.0
 offset_top = -6.0
 offset_right = 20.0
 offset_bottom = 6.0
 mouse_filter = 2
-color = Color(0.6392157, 0.9019608, 0.20784314, 1)
+color = Color(0.788235, 0.980392, 0.384314, 1)
+pivot_offset = Vector2(20, 0)
+
+[node name="Piston" type="Sprite2D" parent="Look"]
+position = Vector2(20, 6)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+region_enabled = true
+region_rect = Rect2(2, 8, 14, 6)

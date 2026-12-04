@@ -63,6 +63,7 @@ func _physics_process(delta: float) -> void:
 		_on_spring = true
 		if controls_enabled and descending and not was_on_spring:
 			_pending_spring_velocity = body.launch_velocity
+			body.play_contact_feedback()
 		break
 
 

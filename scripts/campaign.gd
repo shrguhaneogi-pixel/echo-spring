@@ -1,6 +1,7 @@
 extends Node2D
 
 const Level = preload("res://scripts/game.gd")
+const Facility = preload("res://scripts/facility_visuals.gd")
 const LEVELS: Array[PackedScene] = [
 	preload("res://scenes/echo_prototype.tscn"),
 	preload("res://scenes/right_place.tscn"),
@@ -20,7 +21,13 @@ var room: Level
 
 @onready var hud: Label = $HUD/Status
 @onready var hint: Label = $HUD/Hint
-@onready var result: Label = $HUD/Result
+@onready var room_name: Label = $HUD/RoomName
+@onready var deaths: Label = $HUD/Deaths
+@onready var echo_label: Label = $HUD/EchoLabel
+@onready var echo_slots: HBoxContainer = $HUD/EchoSlots
+@onready var overlay: Panel = $HUD/Result
+@onready var result: Label = $HUD/Result/Title
+@onready var result_action: Label = $HUD/Result/Action
 
 
 func _ready() -> void:
@@ -34,6 +41,7 @@ func _load_room() -> void:
 	room = LEVELS[level_index].instantiate() as Level
 	add_child(room)
 	room.get_node("UI").hide()
+	Facility.dress(room, level_index)
 	room.died.connect(_count_death)
 	room.status_changed.connect(_refresh_hud)
 	_refresh_hud()
@@ -41,6 +49,7 @@ func _load_room() -> void:
 
 func _count_death() -> void:
 	total_deaths += 1
+	room.player.get_node("Look").play_respawn()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -57,11 +66,20 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _refresh_hud() -> void:
 	completed = room.won and level_index == LEVELS.size() - 1
-	hud.text = "%02d/%02d  %s     Echoes %d/3     Deaths %d · Total %d" % [
-		level_index + 1, LEVELS.size(), TITLES[level_index],
-		room.echo_container.get_child_count(), room.deaths, total_deaths,
-	]
-	hint.text = "A/D or arrows: move   Space: jump   R: restart room\n" + HINTS[level_index]
+	hud.text = "SECTOR  %02d / %02d" % [level_index + 1, LEVELS.size()]
+	room_name.text = TITLES[level_index]
+	deaths.text = "DEATHS  %02d     TOTAL  %02d" % [room.deaths, total_deaths]
+	hint.text = HINTS[level_index]
+	var echo_count := room.echo_container.get_child_count()
+	echo_label.text = "ECHOES  %d / 3" % echo_count
+	for index in echo_slots.get_child_count():
+		echo_slots.get_child(index).color = Color("#c9fa62") if index < echo_count else Color("#354457")
+	var show_result := room.won and not overlay.visible
+	overlay.visible = room.won
 	result.visible = room.won
-	result.text = "Campaign complete\n%d total deaths   ·   R to replay final room" % total_deaths \
-		if completed else "Level complete\nEnter to continue"
+	result.text = "Campaign complete" if completed else "Level complete"
+	result_action.text = "%d total deaths  ·  R to replay final room" % total_deaths \
+		if completed else "Enter to continue"
+	if show_result and not Facility.reduced_motion():
+		overlay.modulate.a = 0.6
+		overlay.create_tween().tween_property(overlay, "modulate:a", 1.0, 0.16)
