@@ -1,0 +1,5 @@
+# Asset credits
+
+- **Starter source and scene visuals.** Creata Academy / Creata Games, Godot Platformer Starter, revision 512b06bbf182f441c33e6e42064f680725a8b482. It includes code, tests, scenes, ColorRect visuals and instructional text. Preserve the 2026 Creata Academy notice and the full [upstream MIT license](../LICENSE). [Upstream repository](https://github.com/creata-games/godot-platformer-starter)
+- **Engine-supplied resources.** Labels use Godot's built-in theme and font. The export emits Godot-supplied PNGs and runtime files. The tracked starter contains no standalone images, font files, audio, shaders, add-ons or native extensions. Before distribution, include the upstream license and make the Godot engine license and relevant bundled third-party notices available with the Web build. [Godot license guidance](https://docs.godotengine.org/en/stable/about/complying_with_licenses.html)
+- **Future assets.** Record author, asset path, source URL, exact license, modifications and any required credit before incorporating an asset. Harvest permits licensed assets and prohibits AI-generated assets. [Official Harvest rules](https://itch.io/jam/harvest)
